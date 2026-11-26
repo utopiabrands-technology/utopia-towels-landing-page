@@ -47,6 +47,7 @@
   /* Breathing room below primary section headings: before copy/buttons, and before a section's content. */
   --space-after-heading: 28px;
   --space-after-intro: clamp(40px, 4.4vw, 64px);
+  --header-height: 91px;
 }
 
 *,
@@ -57,6 +58,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -319,9 +321,10 @@ main > .trust-strip {
 /* ---------- Header ---------- */
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 50;
-  height: 91px;
+  height: var(--header-height);
   background: var(--surface);
 }
 
@@ -1559,10 +1562,7 @@ main > .trust-strip {
 @media (max-width: 900px) {
   :root {
     --gutter: 20px;
-  }
-
-  .site-header {
-    height: 76px;
+    --header-height: 76px;
   }
 
   .site-header__inner {
